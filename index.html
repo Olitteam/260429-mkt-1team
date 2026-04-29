@@ -1,0 +1,1391 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>슬룸 마케팅 1팀 · 주간보고</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;600;700;900&display=swap');
+
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+
+:root {
+  --bg:       #f5f4f1;
+  --card:     #ffffff;
+  --card2:    #f2f1ee;
+  --border:   rgba(0,0,0,0.08);
+  --border2:  rgba(0,0,0,0.15);
+  --ink:      #1a1a1a;
+  --ink2:     #4a4a4a;
+  --ink3:     #888888;
+  --v1:       #2563eb;   --v1bg: rgba(37,99,235,0.06);
+  --v2:       #16a34a;   --v2bg: rgba(22,163,74,0.06);
+  --done:     #16a34a;
+  --warn:     #d97706;   --warnbg: rgba(217,119,6,0.07);
+  --block:    #dc2626;   --blockbg: rgba(220,38,38,0.06);
+  --think:    #7c3aed;   --thinkbg: rgba(124,58,237,0.06);
+}
+
+html{font-size:14px}
+body{font-family:'Noto Sans KR',sans-serif;background:var(--bg);color:var(--ink);line-height:1.65}
+
+/* ── HEADER ── */
+.hdr {
+  background: var(--ink);
+  padding: 32px 56px 28px;
+  display: flex; justify-content: space-between; align-items: flex-end;
+}
+.hdr-left {}
+.hdr-tag {
+  font-family:'Noto Sans KR',sans-serif; font-size:11px; letter-spacing:.14em;
+  color: rgba(255,255,255,0.35); text-transform:uppercase; margin-bottom:8px;
+}
+.hdr-title {
+  font-size:22px; font-weight:900; color:#fff; letter-spacing:-.02em;
+}
+.hdr-title em {color:#facc15; font-style:normal}
+.hdr-right {text-align:right}
+.hdr-week {
+  font-family:'Noto Sans KR',sans-serif; font-size:13px; font-weight:500;
+  color:rgba(255,255,255,0.7); margin-bottom:4px;
+}
+.hdr-meta {font-size:11px; color:rgba(255,255,255,0.3); line-height:1.6}
+
+/* ── WRAPPER ── */
+.wrap {max-width:1200px; margin:0 auto; padding:40px 48px 100px}
+
+/* ── SECTION ── */
+.sec {margin-bottom:48px}
+.sec-hdr {
+  display:flex; align-items:center; gap:12px;
+  margin-bottom:20px; padding-bottom:12px;
+  border-bottom:2px solid var(--border2);
+}
+.sec-num {
+  font-family:'Noto Sans KR',sans-serif; font-size:11px; font-weight:500;
+  color:var(--ink3); letter-spacing:.04em;
+}
+.sec-title {font-size:18px; font-weight:800; letter-spacing:-.01em}
+
+/* ── 액션 섹션 ── */
+.product-block {
+  background:var(--card); border:1px solid var(--border);
+  border-radius:12px; margin-bottom:14px; overflow:hidden;
+}
+.product-block-hdr {
+  padding:14px 20px; display:flex; align-items:center; gap:10px;
+  border-bottom:1px solid var(--border); background:var(--card2);
+}
+.product-block-body {padding:16px 20px; display:flex; flex-direction:column; gap:14px}
+
+.goal-product-tag {
+  font-size:11px; font-weight:700; letter-spacing:.07em; padding:2px 9px;
+  border-radius:20px; font-family:'Noto Sans KR',sans-serif;
+}
+.tag-v1 {background:var(--v1bg); color:var(--v1)}
+.tag-v2 {background:var(--v2bg); color:var(--v2)}
+
+.action-3col {
+  display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 14px;
+}
+.action-col {
+  background: var(--card); border-radius: 8px; padding: 11px 13px;
+  border: 1px solid var(--border);
+}
+.action-col-title {
+  font-size: 10.5px; font-weight: 700; margin-bottom: 7px;
+  padding-bottom: 5px; border-bottom: 1px solid var(--border);
+}
+.action-col-title.goal   { color: var(--v1); }
+.action-col-title.result { color: var(--done); }
+.action-col-title.develop{ color: var(--warn); }
+.action-col-body {
+  font-size: 12.5px; color: var(--ink2); line-height: 1.7;
+}
+.action-col-body strong { color: var(--ink); font-weight: 700; }
+.result-tag {
+  display: inline-flex; align-items: center;
+  font-size: 10.5px; font-weight: 700; padding: 1px 8px; border-radius: 4px;
+  margin: 1px 2px 3px 0;
+}
+.result-tag.good { background: rgba(22,163,74,0.1);  color: var(--done); }
+.result-tag.mid  { background: rgba(217,119,6,0.1);  color: var(--warn); }
+.result-tag.bad  { background: rgba(220,38,38,0.1);  color: var(--block); }
+.result-tag.test { background: rgba(124,58,237,0.1); color: var(--think); }
+
+/* ── 액션 탭 ── */
+.act-tab-bar { display:flex; gap:4px; flex-wrap:wrap; margin-bottom:0; }
+.act-tab-btn {
+  padding:6px 14px; border-radius:8px 8px 0 0; font-size:12px; font-weight:700;
+  border:1px solid var(--border); border-bottom:none;
+  background:var(--card2); color:var(--ink3); cursor:pointer; transition:all .15s;
+  font-family:'Noto Sans KR',sans-serif;
+}
+.act-tab-btn.active { background:var(--card); color:var(--ink); border-color:var(--border2); }
+.act-tab-panel {
+  display:none; padding:14px 0 0;
+}
+.act-tab-panel.active { display:block; }
+.act-camp-info{
+  background:var(--card2);border:1px solid var(--border);border-radius:8px;
+  padding:10px 14px;margin-bottom:12px;display:flex;flex-direction:column;gap:5px;
+}
+.act-camp-row{display:flex;align-items:flex-start;gap:10px;font-size:11.5px}
+.act-camp-label{
+  flex-shrink:0;width:90px;font-weight:700;color:var(--ink2);
+  font-family:'Noto Sans KR',sans-serif;font-size:10.5px;padding-top:1px;
+}
+.act-camp-val{color:var(--ink2);line-height:1.5}
+.act-camp-val .r-tag{
+  display:inline-block;font-size:10.5px;font-weight:700;
+  padding:1px 8px;border-radius:4px;
+  background:rgba(220,38,38,0.1);color:var(--block);
+}
+
+/* ── 캠페인 데이터 테이블 ── */
+.act-data-wrap{margin-top:16px;background:var(--card2);border-radius:10px;padding:14px 16px;border:1px solid var(--border)}
+.act-data-tbl{width:100%;border-collapse:collapse;font-size:12.5px;font-family:'Noto Sans KR',sans-serif}
+.act-data-tbl th{padding:7px 12px;font-size:11px;font-weight:700;color:var(--ink3);border-bottom:2px solid var(--border2);white-space:nowrap;text-align:left;background:var(--card2)}
+.act-data-tbl td{padding:8px 12px;color:var(--ink2);border-bottom:1px solid var(--border);font-size:12.5px;vertical-align:middle}
+.act-data-tbl tr:last-child td{border-bottom:none}
+.act-data-tbl .group-hdr td{
+  padding:5px 12px 4px;border-top:2px solid;
+  font-size:10px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;
+  border-bottom:1px solid var(--border);
+}
+.act-data-tbl .group-hdr.camp     td{border-color:var(--ink2);background:#f7f5f2;color:var(--ink2)}
+.act-data-tbl .group-hdr.creative td{border-color:var(--done);background:rgba(22,163,74,0.06);color:var(--done)}
+.act-data-tbl .group-hdr.ttl      td{border-color:var(--v1);background:rgba(37,99,235,0.06);color:var(--v1)}
+.act-data-tbl .sep-row td{padding:0;height:6px;border-bottom:none;background:var(--bg)!important}
+.act-data-tbl .tag-camp    {font-size:10.5px;color:var(--ink3);font-weight:500}
+.act-data-tbl .tag-creative{font-size:10.5px;color:var(--done);font-weight:700}
+.act-data-tbl .tag-ttl     {font-size:10.5px;color:var(--v1);font-weight:700}
+.act-data-tbl .row-star     td{background:rgba(37,99,235,0.05)}
+.act-data-tbl .row-cr          {background:rgba(22,163,74,0.01)}
+.act-data-tbl .row-cr-star  td{background:rgba(22,163,74,0.06)}
+.act-data-tbl .row-ttl         {background:rgba(37,99,235,0.02)}
+.act-data-tbl .row-ttl-star td{background:rgba(37,99,235,0.06)}
+.act-data-tbl .row-star     td:first-child,
+.act-data-tbl tr.row-star   td:first-child{border-left:3px solid var(--v1)}
+.act-data-tbl .row-cr       td:first-child,
+.act-data-tbl .row-cr-star  td:first-child{border-left:3px solid var(--done)}
+.act-data-tbl .row-ttl      td:first-child,
+.act-data-tbl .row-ttl-star td:first-child{border-left:3px solid var(--v1)}
+.act-data-tbl tr:not(.row-star):not(.row-cr):not(.row-cr-star):not(.row-ttl):not(.row-ttl-star):not(.group-hdr):not(.sep-row) td:first-child{border-left:3px solid var(--ink3)}
+
+/* ── 목표 달성 테이블 ── */
+.goal-tbl{width:100%;border-collapse:collapse}
+.goal-tbl th{font-size:11px;font-weight:700;color:var(--ink2);background:var(--card2);padding:8px 14px;border-bottom:1px solid var(--border);white-space:nowrap}
+.goal-tbl td{padding:10px 14px;border-bottom:1px solid var(--border);font-size:12.5px;color:var(--ink2);font-family:'Noto Sans KR',sans-serif}
+.goal-tbl th:nth-child(6),.goal-tbl td:nth-child(6){border-left:2px solid var(--border2);background-color:rgba(80,60,30,0.03)}
+.goal-tbl th:nth-child(7),.goal-tbl td:nth-child(7){background-color:rgba(80,60,30,0.03)}
+.goal-tbl th:nth-child(8),.goal-tbl td:nth-child(8){background-color:rgba(80,60,30,0.03)}
+.goal-tbl th:nth-child(9),.goal-tbl td:nth-child(9){background-color:rgba(80,60,30,0.03)}
+.goal-tbl tr:last-child td{border-bottom:none}
+.mini-bar{width:52px;height:5px;background:rgba(0,0,0,0.07);border-radius:100px;overflow:hidden;display:inline-block;vertical-align:middle;margin-right:5px}
+.mini-bar-fill{height:100%;border-radius:100px}
+.mono{font-family:'Noto Sans KR',sans-serif;font-weight:500}
+
+.kpi-mini-card{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:13px 15px}
+.kpi-mini-label{font-size:10.5px;color:var(--ink3);margin-bottom:8px;font-weight:600}
+.kpi-mini-row{margin-bottom:3px}
+.kpi-mini-prev{font-size:11px;color:var(--ink3);font-family:'Noto Sans KR',sans-serif}
+.kpi-mini-divider{height:1px;background:var(--border);margin:7px 0}
+.kpi-mini-val{font-size:16px;font-weight:800;font-family:'Noto Sans KR',sans-serif}
+.kpi-mini-delta{font-size:11px;font-weight:700;margin-top:3px}
+.kpi-mini-delta.up{color:var(--done)}
+.goal-tbl{width:100%;border-collapse:collapse}
+.goal-tbl th{font-size:11.5px;font-weight:700;color:var(--ink2);background:var(--card2);padding:9px 14px;border-bottom:1px solid var(--border);white-space:nowrap;text-align:left}
+.goal-tbl td{padding:9px 14px;border-bottom:1px solid var(--border);font-size:12.5px}
+.goal-tbl tr:last-child td{border-bottom:none}
+.mini-bar{width:52px;height:5px;background:rgba(0,0,0,0.07);border-radius:100px;overflow:hidden;display:inline-block;vertical-align:middle;margin-right:5px}
+.mini-bar-fill{height:100%;border-radius:100px}
+.mono{font-family:'Noto Sans KR',sans-serif;font-weight:500}
+
+/* goal-tbl 그룹 헤더 */
+.goal-tbl .th-group {
+  text-align:center; font-size:11px; font-weight:800;
+  padding:7px 8px; border-bottom:1px solid var(--border);
+  letter-spacing:.02em;
+}
+.goal-tbl .th-group.g-rev  { background:#eef3ff; color:#1d4ed8; border-right:2px solid #bfdbfe; }
+.goal-tbl .th-group.g-cir  { background:#ecfdf5; color:#15803d; border-right:2px solid #bbf7d0; }
+.goal-tbl .th-group.g-ci   { background:#faf5ff; color:#6d28d9; }
+.goal-tbl .th-sub {
+  font-size:11px; font-weight:600; color:var(--ink2);
+  padding:6px 10px; border-bottom:1px solid var(--border);
+  white-space:nowrap; text-align:left; background:var(--card2);
+}
+.goal-tbl .th-sub.g-rev { border-right:1px solid #dbeafe; }
+.goal-tbl .th-sub.g-cir { border-right:1px solid #d1fae5; }
+.goal-tbl td.g-rev { border-right:1px solid #dbeafe; }
+.goal-tbl td.g-cir { border-right:1px solid #d1fae5; }
+.goal-tbl td:nth-child(5){border-right:2px solid #bfdbfe}
+.goal-tbl td:nth-child(8){border-right:2px solid #bbf7d0}
+
+/* ── 병목/고민 카드 ── */
+.issue-list {display:flex; flex-direction:column; gap:10px}
+.issue-card {
+  background:var(--card); border:1px solid var(--border);
+  border-radius:10px; padding:14px 18px;
+  display:flex; gap:14px; align-items:flex-start;
+  border-left:4px solid var(--ic, var(--warn));
+}
+.issue-icon {font-size:18px; flex-shrink:0; margin-top:1px}
+.issue-title {font-size:13px; font-weight:700; margin-bottom:4px}
+.issue-desc {font-size:12.5px; color:var(--ink2); line-height:1.65}
+.issue-desc strong {color:var(--ink); font-weight:600}
+.issue-tag {
+  display:inline-block; font-size:11px; font-weight:700; letter-spacing:.05em;
+  padding:1px 8px; border-radius:4px; margin-bottom:6px;
+}
+.issue-tag.block  {background:var(--blockbg); color:var(--block)}
+.issue-tag.process{background:var(--warnbg);  color:var(--warn)}
+.issue-tag.discuss{background:var(--thinkbg); color:var(--think)}
+
+.think-list {display:flex; flex-direction:column; gap:10px}
+.think-card {
+  background:var(--card); border:1px solid var(--border);
+  border-radius:10px; padding:14px 18px;
+  border-left:4px solid var(--think);
+}
+.think-q {font-size:13px; font-weight:700; margin-bottom:5px; color:var(--think)}
+.think-context {font-size:12.5px; color:var(--ink2); line-height:1.65}
+.think-context strong {color:var(--ink); font-weight:600}
+
+/* ── 액션 아이템 ── */
+.action-item {
+  display:flex; gap:8px; align-items:flex-start;
+  font-size:12.5px; line-height:1.6; margin-bottom:6px;
+  padding-bottom:6px; border-bottom:1px solid rgba(0,0,0,0.05);
+}
+.action-item:last-child {margin-bottom:0; padding-bottom:0; border-bottom:none}
+.action-dot {
+  flex-shrink:0; width:5px; height:5px; border-radius:50%;
+  margin-top:8px;
+}
+
+/* ── 편집/저장 패널 ── */
+#ctrl-panel {
+  position:fixed; bottom:28px; right:28px; z-index:999;
+  display:flex; flex-direction:column; gap:8px; align-items:flex-end;
+}
+#edit-toggle {
+  display:flex; align-items:center; gap:8px;
+  padding:10px 18px; border-radius:10px;
+  border:1px solid var(--border2); background:var(--card);
+  color:var(--ink2); font-family:'Noto Sans KR',sans-serif;
+  font-size:12.5px; font-weight:600; cursor:pointer;
+  box-shadow:0 2px 16px rgba(0,0,0,0.08); transition:all .18s;
+  white-space:nowrap;
+}
+#edit-toggle::before {
+  content:''; width:7px; height:7px; border-radius:50%;
+  background:var(--border2); flex-shrink:0; transition:background .18s;
+}
+#edit-toggle:hover { border-color:var(--ink3); color:var(--ink); }
+#edit-toggle.on {
+  border-color:var(--v1); color:var(--v1);
+  background:var(--v1bg); box-shadow:0 2px 16px rgba(37,99,235,0.15);
+}
+#edit-toggle.on::before { background:var(--v1); }
+#save-btn {
+  display:flex; align-items:center; gap:8px;
+  padding:10px 18px; border-radius:10px; border:none;
+  background:var(--ink); color:#fff;
+  font-family:'Noto Sans KR',sans-serif; font-size:12.5px; font-weight:600;
+  cursor:pointer; box-shadow:0 2px 16px rgba(0,0,0,0.14); transition:all .18s;
+  white-space:nowrap; letter-spacing:.01em;
+}
+#save-btn:hover { background:#2d2d2d; transform:translateY(-1px); box-shadow:0 4px 20px rgba(0,0,0,0.2); }
+#save-btn::before { content:'↓'; font-size:13px; font-weight:700; opacity:.8; }
+#save-toast {
+  position:fixed; bottom:90px; right:28px;
+  background:var(--ink); color:#fff; font-size:12px; font-weight:600;
+  padding:8px 16px; border-radius:8px; z-index:1000;
+  white-space:nowrap; display:none;
+  box-shadow:0 4px 16px rgba(0,0,0,0.18);
+}
+
+/* ── 편집 표시 ── */
+[contenteditable="true"] {
+  outline: 1.5px dashed rgba(37,99,235,0.4);
+  border-radius:3px; padding:1px 3px;
+}
+
+.g {color:var(--done); font-weight:600}
+.y {color:var(--warn); font-weight:600}
+.r {color:var(--block); font-weight:600}
+</style>
+</head>
+<body>
+
+<!-- ══ HEADER ══ -->
+<div class="hdr">
+  <div class="hdr-left">
+    <div class="hdr-tag">슬룸 마케팅 1팀 퍼포먼스 · 주간보고</div>
+    <div class="hdr-title">목베개플러스 <em>V1·V2</em> 마케팅 현황</div>
+  </div>
+  <div class="hdr-right">
+    <div class="hdr-week">2026년 4월 4주차</div>
+    <div class="hdr-meta">4/20~4/26 · 기준 아임웹 ROAS<br>작성 슬룸 마케팅 1팀</div>
+  </div>
+</div>
+
+<div class="wrap">
+
+<!-- ══ SECTION 01 · 목표 달성 현황 ══ -->
+<div class="sec">
+  <div class="sec-hdr">
+    <span class="sec-num">01</span>
+    <span class="sec-title">제품별 목표 달성 현황</span>
+  </div>
+  <p style="font-size:12px;color:var(--ink3);margin-bottom:18px">V1+V2 합산 총매출 기준 추이 · 공헌이익 <strong>10% 목표 유지 여부</strong> 중심 검토</p>
+
+  <!-- ① 4주 추이 차트 + 4주차 하이라이트 -->
+  <div style="background:var(--card);border:1px solid var(--border);border-radius:12px;padding:20px 24px;margin-bottom:14px">
+    <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:16px;gap:16px">
+      <div>
+        <div style="font-size:12px;font-weight:700;margin-bottom:3px">V1+V2 주차별 총매출 · 공헌이익 · ROAS</div>
+        <div style="font-size:11px;color:var(--ink3)">4월 1W → 4월 4W · 4주 흐름</div>
+      </div>
+      <div style="background:var(--ink);border-radius:8px;padding:10px 14px;flex-shrink:0">
+        <div style="font-size:10.5px;color:rgba(255,255,255,0.4);font-family:'Noto Sans KR',sans-serif;margin-bottom:6px;letter-spacing:.08em">4월 4W vs 3W</div>
+        <div style="display:flex;gap:14px">
+          <div style="text-align:center">
+            <div style="font-size:10.5px;color:rgba(255,255,255,0.4);margin-bottom:2px">총매출</div>
+            <div style="font-size:14px;font-weight:800;color:#fca5a5;font-family:'Noto Sans KR',sans-serif">↓ −8.8%</div>
+          </div>
+          <div style="text-align:center">
+            <div style="font-size:10.5px;color:rgba(255,255,255,0.4);margin-bottom:2px">ROAS</div>
+            <div style="font-size:14px;font-weight:800;color:#fca5a5;font-family:'Noto Sans KR',sans-serif">2.13→1.62</div>
+          </div>
+          <div style="text-align:center">
+            <div style="font-size:10.5px;color:rgba(255,255,255,0.4);margin-bottom:2px">공헌이익률</div>
+            <div style="font-size:14px;font-weight:800;color:#fde68a;font-family:'Noto Sans KR',sans-serif">24%→7%</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <canvas id="chartMain" height="100"></canvas>
+  </div>
+
+  <!-- ② 핵심 지표 4개 카드 -->
+  <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:14px">
+    <div class="kpi-mini-card">
+      <div class="kpi-mini-label">총매출</div>
+      <div class="kpi-mini-row"><span class="kpi-mini-prev">4월1W 7,667만</span></div>
+      <div class="kpi-mini-row"><span class="kpi-mini-prev">4월2W 9,611만</span></div>
+      <div class="kpi-mini-row"><span class="kpi-mini-prev">4월3W 11,542만</span></div>
+      <div class="kpi-mini-divider"></div>
+      <div class="kpi-mini-val" style="color:var(--block)">10,521만</div>
+      <div class="kpi-mini-delta" style="color:var(--block)">↓ −8.8%</div>
+    </div>
+    <div class="kpi-mini-card">
+      <div class="kpi-mini-label">ROAS</div>
+      <div class="kpi-mini-row"><span class="kpi-mini-prev">4월1W 1.43</span></div>
+      <div class="kpi-mini-row"><span class="kpi-mini-prev">4월2W 1.77</span></div>
+      <div class="kpi-mini-row"><span class="kpi-mini-prev">4월3W 2.13</span></div>
+      <div class="kpi-mini-divider"></div>
+      <div class="kpi-mini-val" style="color:var(--block)">1.62</div>
+      <div class="kpi-mini-delta" style="color:var(--block)">↓ −0.51</div>
+    </div>
+    <div class="kpi-mini-card">
+      <div class="kpi-mini-label">공헌이익률 (목표 10%)</div>
+      <div class="kpi-mini-row"><span class="kpi-mini-prev" style="color:var(--block)">4월1W −2% (−150만)</span></div>
+      <div class="kpi-mini-row"><span class="kpi-mini-prev" style="color:var(--done)">4월2W 14% (+1,386만)</span></div>
+      <div class="kpi-mini-row"><span class="kpi-mini-prev" style="color:var(--done)">4월3W 24% (+2,815만)</span></div>
+      <div class="kpi-mini-divider"></div>
+      <div class="kpi-mini-val" style="color:var(--warn)">7%</div>
+      <div style="font-size:11px;font-weight:700;color:var(--warn);background:rgba(217,119,6,0.1);border-radius:4px;padding:2px 7px;display:inline-block;margin-top:3px">+765만 ⚠️ 하락</div>
+    </div>
+    <div class="kpi-mini-card">
+      <div class="kpi-mini-label">반품율 · 취소율</div>
+      <div class="kpi-mini-row"><span class="kpi-mini-prev" style="color:var(--block)">4월1W 반품11% 취소9%</span></div>
+      <div class="kpi-mini-row"><span class="kpi-mini-prev">4월2W 반품4% 취소8%</span></div>
+      <div class="kpi-mini-row"><span class="kpi-mini-prev" style="color:var(--warn)">4월3W 반품7% 취소7%</span></div>
+      <div class="kpi-mini-divider"></div>
+      <div class="kpi-mini-val" style="color:var(--done)">반품 5%</div>
+      <div class="kpi-mini-delta">취소 9% · 소폭 상승</div>
+    </div>
+  </div>
+
+  <!-- ③ 해석 -->
+  <div style="background:rgba(220,38,38,0.05);border:1px solid rgba(220,38,38,0.15);border-radius:8px;padding:12px 16px;font-size:12.5px;color:var(--ink2);line-height:1.65;margin-bottom:14px">
+    ⚠️ <strong>4월 4주차 핵심 변화</strong> — 총매출 −8.8%(11,542만→10,521만), ROAS 2.13→1.62. 공헌이익률 24%→7%로 급락, CI +765만으로 흑자는 유지하나 규모 대폭 축소.
+    <span style="color:var(--block)"> V1 부진(ROAS 1.48, CI −23만 적자 전환)이 전체 하락 주도. V2는 ROAS 1.78 · CI률 15%로 양호 유지, 매출 비중 49%까지 확대.</span>
+  </div>
+
+  <!-- ④ 목표 달성 상세 현황 테이블 -->
+  <div style="display:flex;flex-direction:column;gap:12px">
+
+    <!-- V1 -->
+    <div style="background:var(--card);border:1px solid var(--border);border-radius:12px;overflow:hidden">
+      <div style="padding:11px 18px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:10px;background:var(--v1bg)">
+        <span style="font-size:11px;font-weight:700;padding:2px 9px;border-radius:20px;background:var(--v1);color:#fff;font-family:'Noto Sans KR',sans-serif">V1</span>
+        <span style="font-size:13px;font-weight:700">목베개플러스</span>
+        <span style="font-size:11px;color:var(--ink3);margin-left:auto">월목표 4.05억 · CI목표 10%</span>
+      </div>
+      <div style="overflow-x:auto">
+        <table class="goal-tbl">
+          <colgroup>
+            <col style="width:88px">
+            <col style="width:96px"><col style="width:100px"><col style="width:72px"><col style="width:104px">
+            <col style="width:84px"><col style="width:84px"><col style="width:108px">
+            <col style="width:88px"><col style="width:96px">
+          </colgroup>
+          <thead>
+            <tr>
+              <th class="th-sub" rowspan="2" style="vertical-align:middle;text-align:center;border-right:2px solid var(--border2)">주차</th>
+              <th class="th-group g-rev" colspan="4">매출</th>
+              <th class="th-group g-cir" colspan="3">공헌이익률</th>
+              <th class="th-group g-ci"  colspan="2">공헌이익</th>
+            </tr>
+            <tr>
+              <th class="th-sub g-rev">목표 매출</th><th class="th-sub g-rev">달성 매출</th><th class="th-sub g-rev">달성률</th>
+              <th class="th-sub g-rev" style="border-right:2px solid #bfdbfe">예상 달성률</th>
+              <th class="th-sub g-cir">목표 CI률</th><th class="th-sub g-cir">달성 CI률</th>
+              <th class="th-sub g-cir" style="border-right:2px solid #bbf7d0">예상 CI달성률</th>
+              <th class="th-sub g-ci">목표 CI</th><th class="th-sub g-ci">달성 CI</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td style="color:var(--ink3)">4월 1W<br><span style="font-size:10.5px">4/1~4/5</span></td>
+              <td style="color:var(--ink3)">8,100만</td><td>7,650만</td><td class="g">94%</td><td style="color:var(--ink3)">—</td>
+              <td style="color:var(--ink3)">10%</td><td class="r">−1%</td><td style="color:var(--ink3)">—</td>
+              <td style="color:var(--ink3)">810만</td><td class="r">−53만</td>
+            </tr>
+            <tr>
+              <td style="color:var(--ink3)">4월 2W<br><span style="font-size:10.5px">4/6~4/12</span></td>
+              <td style="color:var(--ink3)">8,100만</td><td>7,499만</td><td class="y">93%</td><td style="color:var(--ink3)">—</td>
+              <td style="color:var(--ink3)">10%</td><td class="y">7%</td><td style="color:var(--ink3)">—</td>
+              <td style="color:var(--ink3)">810만</td><td class="y">+539만</td>
+            </tr>
+            <tr>
+              <td style="color:var(--ink3)">4월 3W<br><span style="font-size:10.5px">4/13~4/19</span></td>
+              <td style="color:var(--ink3)">8,100만</td><td>7,899만</td><td class="y">98%</td><td style="color:var(--ink3)">—</td>
+              <td style="color:var(--ink3)">10%</td><td class="g">24% ✅</td><td style="color:var(--ink3)">—</td>
+              <td style="color:var(--ink3)">810만</td><td class="g">+1,885만</td>
+            </tr>
+            <tr style="background:var(--v1bg)">
+              <td style="font-weight:600"><strong>4월 4W ★</strong><br><span style="font-size:10.5px;font-weight:400">4/20~4/26</span></td>
+              <td style="color:var(--ink3)">8,100만</td><td style="font-weight:600"><strong>5,327만</strong></td>
+              <td class="r" style="font-weight:600"><strong>66%</strong></td><td style="color:var(--ink3)">—</td>
+              <td style="color:var(--ink3)">10%</td><td class="r" style="font-weight:600"><strong>0%</strong></td><td style="color:var(--ink3)">—</td>
+              <td style="color:var(--ink3)">810만</td><td class="r" style="font-weight:600"><strong>−23만</strong></td>
+            </tr>
+            <tr>
+              <td style="color:var(--ink3)">4월 5W<br><span style="font-size:10.5px">4/27~4/30</span></td>
+              <td style="color:var(--ink3)">8,100만</td><td style="color:var(--ink3)">—</td><td style="color:var(--ink3)">—</td><td style="color:var(--ink3)">—</td>
+              <td style="color:var(--ink3)">10%</td><td style="color:var(--ink3)">—</td><td style="color:var(--ink3)">—</td>
+              <td style="color:var(--ink3)">810만</td><td style="color:var(--ink3)">—</td>
+            </tr>
+            <tr style="background:rgba(37,99,235,0.04);border-top:1.5px dashed rgba(37,99,235,0.2)">
+              <td style="font-weight:600;color:var(--v1)"><strong>4월 누적</strong></td>
+              <td style="color:var(--ink3)">4.05억</td>
+              <td style="font-weight:600"><strong>2.84억</strong></td><td class="r" style="font-weight:600"><strong>70%</strong></td>
+              <td style="font-weight:600;color:var(--block)"><strong>~70%</strong></td>
+              <td style="color:var(--ink3)">10%</td><td class="y" style="font-weight:600"><strong>8%</strong></td>
+              <td style="font-weight:600;color:var(--warn)"><strong>~80%</strong></td>
+              <td style="color:var(--ink3)">4,050만</td><td style="font-weight:600"><strong>2,347만</strong></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- V2 -->
+    <div style="background:var(--card);border:1px solid var(--border);border-radius:12px;overflow:hidden">
+      <div style="padding:11px 18px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:10px;background:var(--v2bg)">
+        <span style="font-size:11px;font-weight:700;padding:2px 9px;border-radius:20px;background:var(--v2);color:#fff;font-family:'Noto Sans KR',sans-serif">V2</span>
+        <span style="font-size:13px;font-weight:700">목마사지베개</span>
+        <span style="font-size:11px;color:var(--ink3);margin-left:auto">월목표 1.35억 · CI목표 10%</span>
+      </div>
+      <div style="overflow-x:auto">
+        <table class="goal-tbl">
+          <colgroup>
+            <col style="width:88px">
+            <col style="width:96px"><col style="width:100px"><col style="width:72px"><col style="width:104px">
+            <col style="width:84px"><col style="width:84px"><col style="width:108px">
+            <col style="width:88px"><col style="width:96px">
+          </colgroup>
+          <thead>
+            <tr>
+              <th class="th-sub" rowspan="2" style="vertical-align:middle;text-align:center;border-right:2px solid var(--border2)">주차</th>
+              <th class="th-group g-rev" colspan="4">매출</th>
+              <th class="th-group g-cir" colspan="3">공헌이익률</th>
+              <th class="th-group g-ci"  colspan="2">공헌이익</th>
+            </tr>
+            <tr>
+              <th class="th-sub g-rev">목표 매출</th><th class="th-sub g-rev">달성 매출</th><th class="th-sub g-rev">달성률</th>
+              <th class="th-sub g-rev" style="border-right:2px solid #bfdbfe">예상 달성률</th>
+              <th class="th-sub g-cir">목표 CI률</th><th class="th-sub g-cir">달성 CI률</th>
+              <th class="th-sub g-cir" style="border-right:2px solid #bbf7d0">예상 CI달성률</th>
+              <th class="th-sub g-ci">목표 CI</th><th class="th-sub g-ci">달성 CI</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td style="color:var(--ink3)">4월 1W<br><span style="font-size:10.5px">4/1~4/5</span></td>
+              <td style="color:var(--ink3)">2,700만</td><td style="color:var(--ink3)">런칭 전</td>
+              <td style="color:var(--ink3)">—</td><td style="color:var(--ink3)">—</td>
+              <td style="color:var(--ink3)">10%</td><td style="color:var(--ink3)">—</td><td style="color:var(--ink3)">—</td>
+              <td style="color:var(--ink3)">270만</td><td style="color:var(--ink3)">—</td>
+            </tr>
+            <tr>
+              <td style="color:var(--ink3)">4월 2W<br><span style="font-size:10.5px">4/6~4/12</span></td>
+              <td style="color:var(--ink3)">2,700만</td><td>1,527만</td><td class="r">57%</td><td style="color:var(--ink3)">—</td>
+              <td style="color:var(--ink3)">10%</td><td class="g">28% ✅</td><td style="color:var(--ink3)">—</td>
+              <td style="color:var(--ink3)">270만</td><td class="g">+434만</td>
+            </tr>
+            <tr>
+              <td style="color:var(--ink3)">4월 3W<br><span style="font-size:10.5px">4/13~4/19</span></td>
+              <td style="color:var(--ink3)">2,700만</td><td>3,643만</td><td class="g">135% ✅</td><td style="color:var(--ink3)">—</td>
+              <td style="color:var(--ink3)">10%</td><td class="g">26% ✅</td><td style="color:var(--ink3)">—</td>
+              <td style="color:var(--ink3)">270만</td><td class="g">+930만</td>
+            </tr>
+            <tr style="background:var(--v2bg)">
+              <td style="font-weight:600"><strong>4월 4W ★</strong><br><span style="font-size:10.5px;font-weight:400">4/20~4/26</span></td>
+              <td style="color:var(--ink3)">2,700만</td><td style="font-weight:600"><strong>5,193만</strong></td>
+              <td class="g" style="font-weight:600"><strong>192% ✅</strong></td><td style="color:var(--ink3)">—</td>
+              <td style="color:var(--ink3)">10%</td><td class="g" style="font-weight:600"><strong>15% ✅</strong></td><td style="color:var(--ink3)">—</td>
+              <td style="color:var(--ink3)">270만</td><td class="g" style="font-weight:600"><strong>+789만</strong></td>
+            </tr>
+            <tr>
+              <td style="color:var(--ink3)">4월 5W<br><span style="font-size:10.5px">4/27~4/30</span></td>
+              <td style="color:var(--ink3)">2,700만</td><td style="color:var(--ink3)">—</td><td style="color:var(--ink3)">—</td><td style="color:var(--ink3)">—</td>
+              <td style="color:var(--ink3)">10%</td><td style="color:var(--ink3)">—</td><td style="color:var(--ink3)">—</td>
+              <td style="color:var(--ink3)">270만</td><td style="color:var(--ink3)">—</td>
+            </tr>
+            <tr style="background:rgba(22,163,74,0.04);border-top:1.5px dashed rgba(22,163,74,0.2)">
+              <td style="font-weight:600;color:var(--v2)"><strong>4월 누적</strong></td>
+              <td style="color:var(--ink3)">1.35억</td>
+              <td style="font-weight:600"><strong>1.04억</strong></td><td class="y" style="font-weight:600"><strong>77%</strong></td>
+              <td style="font-weight:600;color:var(--warn)"><strong>~77%</strong></td>
+              <td style="color:var(--ink3)">10%</td><td class="g" style="font-weight:600"><strong>21%</strong></td>
+              <td style="font-weight:600;color:var(--done)"><strong>~210%</strong></td>
+              <td style="color:var(--ink3)">1,350만</td><td style="font-weight:600"><strong>+2,153만</strong></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- TTL -->
+    <div style="background:var(--card);border:2px solid var(--ink);border-radius:12px;overflow:hidden">
+      <div style="padding:11px 18px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:10px;background:var(--ink)">
+        <span style="font-size:11px;font-weight:700;padding:2px 9px;border-radius:20px;background:rgba(255,255,255,0.15);color:#fff;font-family:'Noto Sans KR',sans-serif">TTL</span>
+        <span style="font-size:13px;font-weight:700;color:#fff">V1 + V2 합산</span>
+        <span style="font-size:11px;color:rgba(255,255,255,0.5);margin-left:auto">월목표 5.40억 · CI목표 10%</span>
+      </div>
+      <div style="overflow-x:auto">
+        <table class="goal-tbl">
+          <colgroup>
+            <col style="width:88px">
+            <col style="width:96px"><col style="width:100px"><col style="width:72px"><col style="width:104px">
+            <col style="width:84px"><col style="width:84px"><col style="width:108px">
+            <col style="width:88px"><col style="width:96px">
+          </colgroup>
+          <thead>
+            <tr>
+              <th class="th-sub" rowspan="2" style="vertical-align:middle;text-align:center;border-right:2px solid var(--border2)">주차</th>
+              <th class="th-group g-rev" colspan="4">매출</th>
+              <th class="th-group g-cir" colspan="3">공헌이익률</th>
+              <th class="th-group g-ci"  colspan="2">공헌이익</th>
+            </tr>
+            <tr>
+              <th class="th-sub g-rev">목표 매출</th><th class="th-sub g-rev">달성 매출</th><th class="th-sub g-rev">달성률</th>
+              <th class="th-sub g-rev" style="border-right:2px solid #bfdbfe">예상 달성률</th>
+              <th class="th-sub g-cir">목표 CI률</th><th class="th-sub g-cir">달성 CI률</th>
+              <th class="th-sub g-cir" style="border-right:2px solid #bbf7d0">예상 CI달성률</th>
+              <th class="th-sub g-ci">목표 CI</th><th class="th-sub g-ci">달성 CI</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td style="color:var(--ink3)">4월 1W</td>
+              <td style="color:var(--ink3)">1.08억</td><td>7,667만</td><td class="r">71%</td><td style="color:var(--ink3)">—</td>
+              <td style="color:var(--ink3)">10%</td><td class="r">−2%</td><td style="color:var(--ink3)">—</td>
+              <td style="color:var(--ink3)">1,080만</td><td class="r">−150만</td>
+            </tr>
+            <tr style="background:rgba(30,26,18,0.05)">
+              <td style="font-weight:600"><strong>4월 2W</strong></td>
+              <td style="color:var(--ink3)">1.08억</td><td style="font-weight:700"><strong>9,611만</strong></td>
+              <td class="y" style="font-weight:600"><strong>89%</strong></td><td style="color:var(--ink3)">—</td>
+              <td style="color:var(--ink3)">10%</td><td class="g" style="font-weight:700"><strong>14% ✅</strong></td><td style="color:var(--ink3)">—</td>
+              <td style="color:var(--ink3)">1,080만</td><td class="g" style="font-weight:700"><strong>+1,386만</strong></td>
+            </tr>
+            <tr style="background:rgba(30,26,18,0.05)">
+              <td style="font-weight:600">4월 3W</td>
+              <td style="color:var(--ink3)">1.08억</td><td style="font-weight:700">11,542만</td>
+              <td class="g" style="font-weight:600"><strong>107% ✅</strong></td><td style="color:var(--ink3)">—</td>
+              <td style="color:var(--ink3)">10%</td><td class="g" style="font-weight:700">24% ✅</td><td style="color:var(--ink3)">—</td>
+              <td style="color:var(--ink3)">1,080만</td><td class="g" style="font-weight:700">+2,815만</td>
+            </tr>
+            <tr style="background:rgba(30,26,18,0.07)">
+              <td style="font-weight:600"><strong>4월 4W ★</strong></td>
+              <td style="color:var(--ink3)">1.08억</td><td style="font-weight:700"><strong>10,521만</strong></td>
+              <td class="y" style="font-weight:600"><strong>97%</strong></td><td style="color:var(--ink3)">—</td>
+              <td style="color:var(--ink3)">10%</td><td class="y" style="font-weight:700"><strong>7%</strong></td><td style="color:var(--ink3)">—</td>
+              <td style="color:var(--ink3)">1,080만</td><td class="y" style="font-weight:700"><strong>+765만</strong></td>
+            </tr>
+            <tr>
+              <td style="color:var(--ink3)">4월 5W<br><span style="font-size:10.5px">4/27~4/30</span></td>
+              <td style="color:var(--ink3)">1.08억</td><td style="color:var(--ink3)">—</td><td style="color:var(--ink3)">—</td><td style="color:var(--ink3)">—</td>
+              <td style="color:var(--ink3)">10%</td><td style="color:var(--ink3)">—</td><td style="color:var(--ink3)">—</td>
+              <td style="color:var(--ink3)">1,080만</td><td style="color:var(--ink3)">—</td>
+            </tr>
+            <tr style="background:rgba(30,26,18,0.04);border-top:1.5px dashed var(--border2)">
+              <td style="font-weight:600;color:var(--ink)"><strong>4월 누적</strong></td>
+              <td style="color:var(--ink3)">5.40억</td>
+              <td style="font-weight:700"><strong>3.93억</strong></td><td class="r" style="font-weight:600"><strong>73%</strong></td>
+              <td style="font-weight:600;color:var(--block)"><strong>~73%</strong></td>
+              <td style="color:var(--ink3)">10%</td><td class="g" style="font-weight:600"><strong>12%</strong></td>
+              <td style="font-weight:600;color:var(--done)"><strong>~120%</strong></td>
+              <td style="color:var(--ink3)">5,400만</td>
+              <td style="font-weight:700"><strong>4,816만</strong></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div style="padding:10px 16px;background:var(--card2);border:1px solid var(--border);border-radius:8px;font-size:11px;color:var(--ink3);line-height:1.7">
+      📌 <strong>예상 달성률</strong> = 일평균 달성 매출 × 주차 합산 일수(35일) / 월 목표 · 경과 기준 28일(4W×7일) &nbsp;·&nbsp;
+      <strong>예상 CI달성률</strong> = 달성 CI률 / 목표 CI률(10%)
+    </div>
+
+  </div>
+</div>
+
+
+<!-- ══ SECTION 02 · 마케팅 액션 현황 ══ -->
+<div class="sec">
+  <div class="sec-hdr">
+    <span class="sec-num">02</span>
+    <span class="sec-title">제품별 마케팅 액션 현황</span>
+  </div>
+
+  <!-- ── V1/V2 방향성 블록 ── -->
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:20px">
+
+    <!-- V1 방향성 -->
+    <div style="background:var(--card);border:1px solid var(--border);border-top:3px solid var(--v1);border-radius:10px;overflow:hidden">
+      <div style="padding:12px 18px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:10px;background:var(--v1bg)">
+        <span style="font-size:11px;font-weight:700;padding:2px 9px;border-radius:20px;background:var(--v1);color:#fff;font-family:'Noto Sans KR',sans-serif">V1</span>
+        <span style="font-size:13px;font-weight:700">목베개플러스 — 5월 방향성</span>
+        <span style="margin-left:auto;font-size:10.5px;font-weight:700;padding:2px 9px;border-radius:4px;background:rgba(37,99,235,0.1);color:var(--v1)">안정 매출 확보</span>
+      </div>
+      <div style="padding:14px 18px;display:flex;flex-direction:column;gap:12px">
+        <!-- 역할 -->
+        <div style="display:flex;gap:10px">
+          <div style="flex-shrink:0;width:56px;font-size:10.5px;font-weight:700;color:var(--ink3);padding-top:1px">역할</div>
+          <div style="font-size:12.5px;color:var(--ink2);line-height:1.65">목디스크 중심 판매로 <strong>안정적인 매출 기반 확보</strong></div>
+        </div>
+        <!-- 메인 축 -->
+        <div style="display:flex;gap:10px;border-top:1px dashed var(--border);padding-top:10px">
+          <div style="flex-shrink:0;width:56px;font-size:10.5px;font-weight:700;color:var(--ink3);padding-top:1px">메인 축</div>
+          <div style="font-size:12.5px;color:var(--ink2);line-height:1.65"><strong style="color:var(--v1)">목디스크</strong></div>
+        </div>
+        <!-- 확장 방식 -->
+        <div style="display:flex;gap:10px;border-top:1px dashed var(--border);padding-top:10px">
+          <div style="flex-shrink:0;width:56px;font-size:10.5px;font-weight:700;color:var(--ink3);padding-top:2px">확장 방식</div>
+          <div style="display:flex;flex-direction:column;gap:5px">
+            <div style="font-size:12px;color:var(--ink2);line-height:1.6">목디스크 중심 확장</div>
+            <div style="display:flex;flex-wrap:wrap;gap:5px">
+              <span style="font-size:11px;font-weight:600;padding:2px 9px;border-radius:4px;background:var(--v1bg);color:var(--v1)">도수치료</span>
+              <span style="font-size:11px;font-weight:600;padding:2px 9px;border-radius:4px;background:var(--v1bg);color:var(--v1)">뒷목통증</span>
+              <span style="font-size:11px;font-weight:600;padding:2px 9px;border-radius:4px;background:var(--v1bg);color:var(--v1)">경추성 두통</span>
+            </div>
+            <div style="font-size:11px;color:var(--ink3);line-height:1.6;margin-top:2px">목디스크 확장 = 뒷목통증 등 <strong style="color:var(--ink2)">연결된 발병 현상</strong></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- V2 방향성 -->
+    <div style="background:var(--card);border:1px solid var(--border);border-top:3px solid var(--v2);border-radius:10px;overflow:hidden">
+      <div style="padding:12px 18px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:10px;background:var(--v2bg)">
+        <span style="font-size:11px;font-weight:700;padding:2px 9px;border-radius:20px;background:var(--v2);color:#fff;font-family:'Noto Sans KR',sans-serif">V2</span>
+        <span style="font-size:13px;font-weight:700">목마사지베개 — 5월 방향성</span>
+        <span style="margin-left:auto;font-size:10.5px;font-weight:700;padding:2px 9px;border-radius:4px;background:rgba(22,163,74,0.1);color:var(--v2)">매출 확장 + 신규 니즈</span>
+      </div>
+      <div style="padding:14px 18px;display:flex;flex-direction:column;gap:12px">
+        <!-- 역할 -->
+        <div style="display:flex;gap:10px">
+          <div style="flex-shrink:0;width:56px;font-size:10.5px;font-weight:700;color:var(--ink3);padding-top:1px">역할</div>
+          <div style="font-size:12.5px;color:var(--ink2);line-height:1.65">목디스크 기반에서 <strong>다양한 니즈로 확장 — 매출 확장 + 신규 모수 흡수</strong></div>
+        </div>
+        <!-- 메인 축 -->
+        <div style="display:flex;gap:10px;border-top:1px dashed var(--border);padding-top:10px">
+          <div style="flex-shrink:0;width:56px;font-size:10.5px;font-weight:700;color:var(--ink3);padding-top:1px">메인 축</div>
+          <div style="font-size:12.5px;color:var(--ink2);line-height:1.65"><strong style="color:var(--v2)">목디스크 기반</strong> + 확장 키워드 계속 테스트</div>
+        </div>
+        <!-- 확장 방식 -->
+        <div style="display:flex;gap:10px;border-top:1px dashed var(--border);padding-top:10px">
+          <div style="flex-shrink:0;width:56px;font-size:10.5px;font-weight:700;color:var(--ink3);padding-top:2px">확장 방식</div>
+          <div style="display:flex;flex-direction:column;gap:8px;width:100%">
+            <div style="font-size:12px;color:var(--ink2)">테스트 기반 지속 확장</div>
+            <div style="display:flex;flex-direction:column;gap:5px">
+              <div style="display:flex;align-items:flex-start;gap:8px;font-size:11.5px;color:var(--ink2);line-height:1.6">
+                <span style="flex-shrink:0;font-size:10px;font-weight:700;padding:1px 7px;border-radius:3px;background:rgba(22,163,74,0.1);color:var(--v2);margin-top:1px">검증</span>
+                <span>수면장애 · 완판</span>
+              </div>
+              <div style="display:flex;align-items:flex-start;gap:8px;font-size:11.5px;color:var(--ink2);line-height:1.6">
+                <span style="flex-shrink:0;font-size:10px;font-weight:700;padding:1px 7px;border-radius:3px;background:rgba(217,119,6,0.1);color:var(--warn);margin-top:1px">테스트</span>
+                <span>버섯목 · 자세교정 · 코골이</span>
+              </div>
+            </div>
+            <div style="background:var(--card2);border-radius:6px;padding:8px 12px;margin-top:2px">
+              <div style="font-size:10.5px;font-weight:700;color:var(--ink3);margin-bottom:5px">V2 확장 논리</div>
+              <div style="font-size:11.5px;color:var(--ink2);line-height:1.7">
+                "목디스크/통증으로 잠 못 자는 사람" → <strong style="color:var(--v2)">수면장애 / 코골이</strong>로 확장<br>
+                "목디스크 원인이 자세" → <strong style="color:var(--v2)">버섯목 / 자세교정</strong>으로 확장<br>
+                V2만의 포인트 → <strong style="color:var(--v2)">완판</strong>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ── 5월 전략 프레임 ── -->
+  <div style="background:var(--card);border:1px solid var(--border);border-radius:10px;overflow:hidden;margin-bottom:20px">
+    <div style="padding:11px 18px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:8px;background:var(--card2)">
+      <span style="font-size:13px">🗓️</span>
+      <span style="font-size:13px;font-weight:800">5월 전략 프레임</span>
+      <span style="font-size:11px;color:var(--ink3);margin-left:4px">V1+V2 소구점 운용 계획</span>
+    </div>
+    <div style="overflow-x:auto">
+      <table style="width:100%;border-collapse:collapse;font-size:12px">
+        <thead>
+          <tr style="background:var(--ink)">
+            <th style="padding:9px 14px;text-align:left;font-size:11px;font-weight:700;color:rgba(255,255,255,0.6);white-space:nowrap;width:120px">내용</th>
+            <th style="padding:9px 14px;text-align:left;font-size:11px;font-weight:700;color:rgba(255,255,255,0.6)">상세</th>
+            <th style="padding:9px 14px;text-align:center;font-size:11px;font-weight:700;color:rgba(255,255,255,0.6);white-space:nowrap">SKU ①</th>
+            <th style="padding:9px 14px;text-align:center;font-size:11px;font-weight:700;color:rgba(255,255,255,0.6);white-space:nowrap">SKU ②</th>
+            <th style="padding:9px 14px;text-align:center;font-size:11px;font-weight:700;color:#facc15;white-space:nowrap">Test - a</th>
+            <th style="padding:9px 14px;text-align:center;font-size:11px;font-weight:700;color:rgba(255,255,255,0.45);white-space:nowrap">b</th>
+            <th style="padding:9px 14px;text-align:center;font-size:11px;font-weight:700;color:rgba(255,255,255,0.45);white-space:nowrap">c</th>
+            <th style="padding:9px 14px;text-align:center;font-size:11px;font-weight:700;color:rgba(255,255,255,0.45);white-space:nowrap">d</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr style="border-bottom:1px solid var(--border)">
+            <td style="padding:10px 14px;vertical-align:top">
+              <div style="font-size:12px;font-weight:700;color:var(--ink)">A. 내부 고효율 소구점</div>
+              <div style="font-size:10.5px;font-weight:600;color:var(--done);margin-top:2px">지속</div>
+            </td>
+            <td style="padding:10px 14px;font-size:12px;color:var(--ink2);vertical-align:top">메인 소구 유지, 경쟁사 ref, PA 등 다양화</td>
+            <td style="padding:10px 14px;text-align:center;vertical-align:top"><span style="font-size:11px;font-weight:600;padding:2px 8px;border-radius:4px;background:var(--v1bg);color:var(--v1)">목베개플러스V1</span></td>
+            <td style="padding:10px 14px;text-align:center;vertical-align:top"><span style="font-size:11px;font-weight:600;padding:2px 8px;border-radius:4px;background:var(--v2bg);color:var(--v2)">목마사지베개V2</span></td>
+            <td style="padding:10px 14px;text-align:center;vertical-align:top"><span style="font-size:11.5px;font-weight:700;color:var(--ink)">목디스크(V1, V2)</span></td>
+            <td colspan="3" style="padding:10px 14px;text-align:center;color:var(--ink3);font-size:11.5px;vertical-align:top">—</td>
+          </tr>
+          <tr style="border-bottom:1px solid var(--border)">
+            <td style="padding:10px 14px;vertical-align:top">
+              <div style="font-size:12px;font-weight:700;color:var(--ink)">B. 신규 효율 확장</div>
+              <div style="font-size:10.5px;font-weight:600;color:var(--v1);margin-top:2px">확장</div>
+            </td>
+            <td style="padding:10px 14px;font-size:12px;color:var(--ink2);vertical-align:top">4월 테스트 결과 효율 키워드 확장, V2 확장</td>
+            <td style="padding:10px 14px;text-align:center;vertical-align:top"><span style="font-size:11px;font-weight:600;padding:2px 8px;border-radius:4px;background:var(--v1bg);color:var(--v1)">목베개플러스V1</span></td>
+            <td style="padding:10px 14px;text-align:center;vertical-align:top"><span style="font-size:11px;font-weight:600;padding:2px 8px;border-radius:4px;background:var(--v2bg);color:var(--v2)">목마사지베개V2</span></td>
+            <td style="padding:10px 14px;text-align:center;vertical-align:top"><span style="font-size:11.5px;font-weight:700;color:var(--ink)">수면장애(V2)</span></td>
+            <td style="padding:10px 14px;text-align:center;vertical-align:top"><span style="font-size:11.5px;color:var(--ink2)">완판(V2)</span></td>
+            <td style="padding:10px 14px;text-align:center;vertical-align:top">
+              <span style="font-size:11.5px;color:var(--ink2)">코골이(V1, V2)</span>
+              <div style="font-size:10.5px;color:var(--ink3);margin-top:3px">*소스 확보 V1으로 → V1 확장</div>
+            </td>
+            <td style="padding:10px 14px;text-align:center;vertical-align:top"><span style="font-size:11.5px;color:var(--ink2)">청소년(V1,2)</span></td>
+          </tr>
+          <tr style="border-bottom:1px solid var(--border);background:rgba(217,119,6,0.03)">
+            <td style="padding:10px 14px;vertical-align:top">
+              <div style="font-size:12px;font-weight:700;color:var(--ink)">C. 5월 신규 테스트</div>
+              <div style="font-size:10.5px;font-weight:600;color:var(--warn);margin-top:2px">테스트</div>
+            </td>
+            <td style="padding:10px 14px;font-size:12px;color:var(--ink2);vertical-align:top">프레임워크 기반 New 테스트, 신규 촬영</td>
+            <td style="padding:10px 14px;text-align:center;vertical-align:top"><span style="font-size:11px;font-weight:600;padding:2px 8px;border-radius:4px;background:var(--v2bg);color:var(--v2)">목마사지베개V2</span></td>
+            <td style="padding:10px 14px;text-align:center;color:var(--ink3);font-size:11.5px;vertical-align:top">—</td>
+            <td style="padding:10px 14px;text-align:center;vertical-align:top"><span style="font-size:11.5px;font-weight:700;color:var(--ink)">버섯목(V2)</span></td>
+            <td style="padding:10px 14px;text-align:center;vertical-align:top"><span style="font-size:11.5px;color:var(--ink2)">자세교정(V2)</span></td>
+            <td colspan="2" style="padding:10px 14px;text-align:center;color:var(--ink3);font-size:11.5px;vertical-align:top">—</td>
+          </tr>
+          <tr style="border-bottom:1px solid var(--border)">
+            <td style="padding:10px 14px;vertical-align:top">
+              <div style="font-size:12px;font-weight:700;color:var(--ink)">D. PA</div>
+              <div style="font-size:10.5px;font-weight:600;color:var(--v1);margin-top:2px">확장</div>
+            </td>
+            <td style="padding:10px 14px;font-size:12px;color:var(--ink2);vertical-align:top">4월 테스트 결과 효율 PA 확장</td>
+            <td style="padding:10px 14px;text-align:center;vertical-align:top"><span style="font-size:11px;font-weight:600;padding:2px 8px;border-radius:4px;background:var(--v2bg);color:var(--v2)">목마사지베개V2</span></td>
+            <td style="padding:10px 14px;text-align:center;color:var(--ink3);font-size:11.5px;vertical-align:top">—</td>
+            <td colspan="4" style="padding:10px 14px;font-size:11.5px;color:var(--ink3);vertical-align:top">내부 효율 로직 반영 / 테스트 결과 확보 - 고효율 소구 활용</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- ── 업데이트 노트 ── -->
+  <div style="display:flex;align-items:center;gap:10px;margin-bottom:20px;padding:9px 16px;background:var(--card2);border:1px solid var(--border);border-radius:8px">
+    <span style="font-size:10.5px;font-weight:700;color:var(--ink3);white-space:nowrap;letter-spacing:.02em">26.04.29</span>
+    <span style="width:1px;height:12px;background:var(--border2);flex-shrink:0"></span>
+    <span style="font-size:12px;color:var(--ink2);line-height:1.6">
+      <strong style="color:var(--done)">V1 페이지 내 V2 분리 / 광고 랜딩 분리 완료</strong>
+      <span style="margin:0 8px;color:var(--border2)">·</span>
+      5월 1주 데이터 모니터링 기간 / V1 페이지 내 업셀링 유도 배너 삽입 예정
+    </span>
+  </div>
+
+  <!-- ── V1 목베개플러스 ── -->
+  <div class="product-block" style="margin-bottom:20px">
+    <div class="product-block-hdr">
+      <span class="goal-product-tag tag-v1">V1</span>
+      <span style="font-size:14px;font-weight:700">목베개플러스 — 진행 중인 액션</span>
+    </div>
+    <div class="product-block-body">
+
+      <div class="act-tab-bar" id="v1-tab-bar">
+        <button class="act-tab-btn active" onclick="switchActTab('v1','neck',this)">01 뒷목통증+두통</button>
+        <button class="act-tab-btn" onclick="switchActTab('v1','sleep',this)">02 수면장애</button>
+        <button class="act-tab-btn" onclick="switchActTab('v1','teen',this)">03 청소년</button>
+      </div>
+
+      <!-- 01 뒷목통증+두통 -->
+      <div class="act-tab-panel active" id="v1-neck">
+        <div class="act-camp-info">
+          <div class="act-camp-row"><span class="act-camp-label">대표캠페인</span><span class="act-camp-val">META_목베개플러스_전지면_ASC_전환_논타겟팅_250715 (신규 전환) · 260401 구 캠페인 OFF</span></div>
+          <div class="act-camp-row"><span class="act-camp-label">대표소재</span><span class="act-camp-val">260422_목베개플러스_최현진_RVI_뒷목통증두통_경추성두통</span></div>
+        </div>
+        <div class="action-3col">
+          <div class="action-col">
+            <div class="action-col-title goal">🎯 액션 목표</div>
+            <div class="action-col-body">목디스크와 연결된 뒷목통증 소구 지속 메인 활용. 신규 캠페인 전환 후 고효율 소재 위주 재정비</div>
+          </div>
+          <div class="action-col">
+            <div class="action-col-title result" style="margin-bottom:6px">📊 4월 4주차 액션 결과</div>
+            <div class="action-col-body">
+              <span class="result-tag bad">기존 고효율 소재 V1_B 전환당 비용 상승</span> 전체 캠페인 효율 감소 추이 확인<br>
+              <span class="result-tag mid">4/22부로 기존 캠페인 OFF</span> 신규 ASC 캠페인으로 전환, 신규 소재 + PA 소재 운영 진행<br>
+              <div style="background:rgba(37,99,235,0.06);border:1px solid rgba(37,99,235,0.15);border-radius:8px;padding:10px 14px;margin-top:10px">
+                <div style="font-size:11px;font-weight:700;color:var(--v1);margin-bottom:8px;letter-spacing:.03em">🎬 소재 인사이트 · 260422_최현진_RVI_뒷목통증두통_경추성두통</div>
+                <div class="action-item"><div class="action-dot" style="background:var(--v1)"></div>
+                  <div style="font-size:12px;color:var(--ink2)">단순 통증을 넘어 <strong>'경추성 두통'</strong>이라는 구체적인 병명과 3D 그래픽을 통해 통증 원인을 설명 → 신뢰·설득 구조 연결</div>
+                </div>
+                <div class="action-item"><div class="action-dot" style="background:var(--v1)"></div>
+                  <div style="font-size:12px;color:var(--ink2)">앞단에 <strong>'30일 무료체험'</strong> CTA 배치 → 구매 고민 제거</div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="action-col">
+            <div class="action-col-title develop">🔧 5월 1주차 집행 전략</div>
+            <div class="action-col-body">
+              <strong>목디스크와 연결된 뒷목통증 소구 지속 메인 활용</strong><br><br>
+              ASC 신규 캠페인에서 V1 ROAS 147% 긍정 성과 확인 → 기존 핵심 소구점(목디스크 / 뒷목통증) 위주로 디벨롭 지속<br><br>
+              <strong>고효율 프레임워크 기반 포맷·후킹 다양화</strong>로 소재 소진 방어
+            </div>
+          </div>
+        </div>
+        <div class="act-data-wrap">
+          <div style="font-size:11px;font-weight:700;color:var(--ink3);margin-bottom:8px">📋 PA장애림 소재 주차별 성과 (260304+260323 합산)</div>
+          <table class="act-data-tbl">
+            <thead><tr><th>구분</th><th>주차</th><th>광고비</th><th>매출</th><th>ROAS</th><th>전환</th><th>재방문율</th><th>CPC</th></tr></thead>
+            <tbody>
+              <tr class="group-hdr creative"><td colspan="8">🎬 <strong>PA장애림 · 260408_vi_9x16_질병_뒷목통증_PA장애림_허근</strong><span style="font-size:10px;font-weight:400;color:rgba(22,163,74,0.8);margin-left:8px">260304+260323 합산</span></td></tr>
+              <tr class="row-cr"><td class="tag-creative">PA장애림</td><td>04월 2W</td><td>144.6만</td><td class="g">303.0만</td><td class="g">2.10</td><td>26건</td><td>35%</td><td>1,895</td></tr>
+              <tr class="row-cr"><td class="tag-creative">PA장애림</td><td>04월 3W</td><td>235.9만</td><td class="g">461.0만</td><td class="g">1.95↓</td><td>33건</td><td>23%</td><td>1,621</td></tr>
+              <tr class="row-cr-star"><td class="tag-creative">PA장애림</td><td><strong>04월 4W ★</strong></td><td>~188만</td><td class="g">~296만</td><td class="g"><strong>~1.57</strong></td><td>—</td><td>—</td><td>—</td></tr>
+              <tr class="row-ttl" style="border-top:1px dashed var(--border2)">
+                <td class="tag-ttl">∑ 누적</td><td style="color:var(--ink3);font-size:11px">2W~4W</td>
+                <td>~568만</td><td class="g">~1,060만</td><td class="g"><strong>~1.87</strong></td><td>—</td><td>29%</td><td>—</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- 02 수면장애 -->
+      <div class="act-tab-panel" id="v1-sleep">
+        <div class="act-camp-info">
+          <div class="act-camp-row"><span class="act-camp-label">대표캠페인</span><span class="act-camp-val">META_목베개플러스_전지면_ASC_전환_논타겟팅_250715 — 목베개플러스 ROAS 147% / 목마사지베개V2 127% 긍정 성과 확인</span></div>
+          <div class="act-camp-row"><span class="act-camp-label">배경</span><span class="act-camp-val">기존 캠페인 3~4주차 효율 하락 구간 진입 → ASC 신규 캠페인으로 전환 셋팅</span></div>
+        </div>
+        <div class="action-3col">
+          <div class="action-col">
+            <div class="action-col-title goal">🎯 액션 목표</div>
+            <div class="action-col-body">ASC 신규 캠페인 안착 확인 및 고효율 소재 기반 안정화. V2 소재에서도 반응 확인되어 신규 촬영 및 확장 진행 예정</div>
+          </div>
+          <div class="action-col">
+            <div class="action-col-title result" style="margin-bottom:6px">📊 4월 4주차 고효율 소재 인사이트</div>
+            <div class="action-col-body">
+              <div style="background:rgba(37,99,235,0.06);border:1px solid rgba(37,99,235,0.15);border-radius:8px;padding:10px 14px;margin-bottom:10px">
+                <div style="font-size:11px;font-weight:700;color:var(--v1);margin-bottom:8px">🎬 260423_목베개플러스_김승희_VI_목디스크_부목활용B(리액션후킹)</div>
+                <div class="action-item"><div class="action-dot" style="background:var(--v1)"></div>
+                  <div style="font-size:12px;color:var(--ink2)">"도수 치료보다 가성비 미쳤다", "견인 치료처럼 목뼈를 들어 올려준다" — <strong>병원 치료의 연장선상에 있는 기기</strong>라는 인식 유도</div>
+                </div>
+                <div class="action-item"><div class="action-dot" style="background:var(--v1)"></div>
+                  <div style="font-size:12px;color:var(--ink2)">전문가 + 18차 완판 등 <strong>구체적인 성과 노출</strong>로 효능에 대한 의구심 차단</div>
+                </div>
+              </div>
+              <div style="background:rgba(22,163,74,0.06);border:1px solid rgba(22,163,74,0.15);border-radius:8px;padding:10px 14px">
+                <div style="font-size:11px;font-weight:700;color:var(--done);margin-bottom:8px">🎬 260424_목마사지베개V2_김희진_VI_수면장애_리빙인플(여자)B</div>
+                <div class="action-item"><div class="action-dot" style="background:var(--done)"></div>
+                  <div style="font-size:12px;color:var(--ink2)"><strong>램수면 37% 개선</strong> 문구와 구체적 임상 실험 데이터로 기능적 신뢰도 구축</div>
+                </div>
+                <div class="action-item"><div class="action-dot" style="background:var(--done)"></div>
+                  <div style="font-size:12px;color:var(--ink2)">경추가 눌릴 때 기도가 좁아지는 원리를 <strong>3D 그래픽</strong>으로 시각화 → 코골이·수면 무호흡 상관관계 설명으로 구매 당위성 제공</div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="action-col">
+            <div class="action-col-title develop">🔧 후속 진행</div>
+            <div class="action-col-body">
+              <strong>V2 소재에서도 반응 확인</strong><br>
+              수면장애 소구점 소재가 V2에서도 유효성 확인 → 신규 촬영 및 확장 진행 예정<br><br>
+              <strong>ASC 캠페인 V1 ROAS 147% 유지 확인</strong><br>
+              기존 캠페인 대비 개선된 효율 지속 여부 모니터링 — 5월 1주차 안정화 여부 확인 후 예산 증액 검토
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 03 청소년 -->
+      <div class="act-tab-panel" id="v1-teen">
+        <div class="act-camp-info">
+          <div class="act-camp-row"><span class="act-camp-label">현재 상태</span><span class="act-camp-val">상세페이지·소재 개선 후 5월 초 재게 예정</span></div>
+        </div>
+        <div class="action-3col">
+          <div class="action-col">
+            <div class="action-col-title goal">🎯 액션 목표</div>
+            <div class="action-col-body">5월 초 재게 준비. 상세페이지 청소년 페르소나 요소 추가 + 소재 개선을 세트로 진행</div>
+          </div>
+          <div class="action-col">
+            <div class="action-col-title result" style="margin-bottom:6px">📊 4월 3주차 결과</div>
+            <div class="action-col-body">
+              <span class="result-tag mid">ROAS 0.82 · 효율 하락</span> 재방문율 29%→22% 하락과 동시에 ROAS 1.79→0.82 저하<br>
+              재방문율 하락 = 신규 모수 유입 증가 → 상세페이지 청소년 소구 요소 부재로 랜딩 전환율 저하 확인
+            </div>
+          </div>
+          <div class="action-col">
+            <div class="action-col-title develop">🔧 재게 조건</div>
+            <div class="action-col-body">
+              <strong>① 상세페이지 개선 (5월 초 예정)</strong><br>
+              청소년 페르소나 요소 추가 → 신규 모수 랜딩 후 전환율 개선<br><br>
+              <strong>② 소재 개선 후 동시 배포</strong><br>
+              두 가지 개선 완료 후 5월 초 재게 예정
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- V1 다음 주 시도할 액션 -->
+      <div style="background:rgba(22,163,74,0.05);border:1px solid rgba(22,163,74,0.2);border-radius:10px;padding:16px 18px;margin-top:12px">
+        <div style="font-size:11.5px;font-weight:700;color:var(--done);margin-bottom:12px">🎯 V1 다음 주(5월 1주차) 시도할 액션</div>
+        <div style="border:1px solid var(--border);border-radius:10px;overflow:hidden">
+          <div style="background:var(--card2);padding:8px 16px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:7px">
+            <span style="font-size:13px">📢</span>
+            <span style="font-size:12px;font-weight:700;color:var(--ink)">캠페인 액션</span>
+          </div>
+          <div style="padding:12px 16px;display:flex;flex-direction:column;gap:10px">
+            <div class="action-item"><div class="action-dot" style="background:var(--v1)"></div>
+              <div><strong>[메인 소구점 · 목디스크 / 뒷목통증]</strong> 기존 핵심 소구점 위주 디벨롭 지속
+                <div style="font-size:12px;color:var(--ink3);margin-top:3px">고효율 프레임워크 기반 포맷 유지 + 후킹 다양화로 소재 소진 방어</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── V2 목마사지베개 ── -->
+  <div class="product-block">
+    <div class="product-block-hdr">
+      <span class="goal-product-tag tag-v2">V2</span>
+      <span style="font-size:14px;font-weight:700">목마사지베개 V2 — 진행 중인 액션</span>
+    </div>
+    <div class="product-block-body">
+
+      <div class="act-tab-bar" id="v2-tab-bar" style="margin-top:14px">
+        <button class="act-tab-btn active" onclick="switchActTab('v2','upgrade',this)">01 업그레이드 소재</button>
+        <button class="act-tab-btn" onclick="switchActTab('v2','wanpan',this)">02 홈쇼핑 완판 소재</button>
+        <button class="act-tab-btn" onclick="switchActTab('v2','pa',this)">03 메타 PA</button>
+      </div>
+
+      <!-- 01 업그레이드 소재 -->
+      <div class="act-tab-panel active" id="v2-upgrade">
+        <div class="act-camp-info">
+          <div class="act-camp-row"><span class="act-camp-label">전반 성과</span><span class="act-camp-val">전 캠페인에서 전반적으로 고효율 유지 — 단, 메타 영상 캠페인은 3주차 대비 ROAS 하락세 확인</span></div>
+          <div class="act-camp-row"><span class="act-camp-label">효율 하락 원인</span><span class="act-camp-val">예산 증가에 따른 유입 확장 과정에서 유입 퀄리티 저하 또는 소재 피로도 누적으로 판단</span></div>
+        </div>
+        <div class="action-3col">
+          <div class="action-col">
+            <div class="action-col-title goal">🎯 긍정 데이터</div>
+            <div class="action-col-body">
+              <strong>수면제베개A · 재방문율 15%에도 ROAS 152%</strong><br>
+              신규 유입이 많은 상황에서도 높은 효율 유지 → 성과 효율 방어 중<br><br>
+              <strong>메타 / GFA 이미지 캠페인 안정적 고효율 유지</strong><br>
+              타 캠페인 대비 높은 ROAS 수준 지속
+            </div>
+          </div>
+          <div class="action-col">
+            <div class="action-col-title result" style="margin-bottom:6px">📊 고효율 소재 인사이트</div>
+            <div class="action-col-body">
+              <div style="background:rgba(22,163,74,0.06);border:1px solid rgba(22,163,74,0.15);border-radius:8px;padding:10px 14px;margin-bottom:10px">
+                <div style="font-size:11px;font-weight:700;color:var(--done);margin-bottom:8px">🎬 수면제베개A · 260409_rvi_9x16_수면제베개A_최현진</div>
+                <div class="action-item"><div class="action-dot" style="background:var(--done)"></div>
+                  <div style="font-size:12px;color:var(--ink2)">3D 그래픽으로 경추가 눌리고 호흡에 문제가 생겨 숙면에 들지 못하는 <strong>구체적인 이유를 시각화</strong></div>
+                </div>
+                <div class="action-item"><div class="action-dot" style="background:var(--done)"></div>
+                  <div style="font-size:12px;color:var(--ink2)">"3분만에 완판"의 근거로 <strong>실제 라이브 커머스 화면 삽입</strong> → 제품 신뢰도 구축</div>
+                </div>
+                <div class="action-item"><div class="action-dot" style="background:var(--done)"></div>
+                  <div style="font-size:12px;color:var(--ink2);"><strong>'수면제 베개'</strong>라는 직관적이고 강력한 네이밍</div>
+                </div>
+              </div>
+              <div style="background:rgba(22,163,74,0.06);border:1px solid rgba(22,163,74,0.15);border-radius:8px;padding:10px 14px">
+                <div style="font-size:11px;font-weight:700;color:var(--done);margin-bottom:8px">🎬 목디스크 해결법B · 260410_rvi_1200x1200_목디스크_해결법B_최현진</div>
+                <div class="action-item"><div class="action-dot" style="background:var(--done)"></div>
+                  <div style="font-size:12px;color:var(--ink2)">포브스 2026년 최고 브랜드 1위 + 3분 완판 등 <strong>대세감으로 호기심·인기 인지</strong></div>
+                </div>
+                <div class="action-item"><div class="action-dot" style="background:var(--done)"></div>
+                  <div style="font-size:12px;color:var(--ink2)">병원 치료·파스·약을 언급하며 기존 지출 비용 상기 → <strong>"비싼 도수치료 받느니 이거 하나 사는게 이득"</strong>이라는 가성비 논리로 결제 명분 제공</div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="action-col">
+            <div class="action-col-title develop">🔧 디벨롭 포인트</div>
+            <div class="action-col-body">
+              <strong>수면제베개A 스케일업 지속</strong><br>
+              재방문율 15%에도 ROAS 152% 유지 — 5월 V2 핵심 예산 소재로 지속 운용<br><br>
+              <strong>이미지 캠페인 고효율 유지</strong><br>
+              메타/GFA 이미지 캠페인 안정적 성과 지속 → 영상 캠페인 효율 하락 보완하는 구조로 운용
+            </div>
+          </div>
+        </div>
+        <div class="act-data-wrap">
+          <div style="font-size:11px;font-weight:700;color:var(--ink3);margin-bottom:8px">📋 수면제베개A 주차별 성과</div>
+          <table class="act-data-tbl">
+            <thead><tr><th>구분</th><th>주차</th><th>광고비</th><th>매출</th><th>ROAS</th><th>재방문율</th><th>CPC</th><th>CPM</th></tr></thead>
+            <tbody>
+              <tr class="group-hdr creative"><td colspan="8">🎬 <strong>수면제베개A · 260409_rvi_9x16_수면제베개A_최현진</strong></td></tr>
+              <tr class="row-cr"><td class="tag-creative">소재</td><td>04월 3W</td><td>189.9만</td><td class="y">219.7만</td><td class="y">1.16</td><td>11%</td><td>1,668</td><td>25,272</td></tr>
+              <tr class="row-cr-star"><td class="tag-creative">소재</td><td><strong>04월 4W ★</strong><span style="font-size:10px;color:var(--ink3);margin-left:4px">4/20 기준</span></td><td>41.3만</td><td class="g">75.4만</td><td class="g"><strong>1.83↑</strong></td><td>13%</td><td>1,691</td><td>26,908</td></tr>
+              <tr class="row-ttl" style="border-top:1px dashed var(--border2)">
+                <td class="tag-ttl">∑ 누적</td><td style="color:var(--ink3);font-size:11px">3W~4W</td>
+                <td>231.2만+</td><td class="y">295.1만+</td><td class="g"><strong>1.28↑</strong></td><td>12%</td><td>—</td><td>—</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- 02 홈쇼핑 완판 소재 -->
+      <div class="act-tab-panel" id="v2-wanpan">
+        <div class="act-camp-info">
+          <div class="act-camp-row"><span class="act-camp-label">디벨롭 포인트</span><span class="act-camp-val">기존 고효율 요소였던 홈쇼핑 + 3분 완판 + 전문의를 활용하여 대세감 위주의 소재 제작 예정</span></div>
+        </div>
+        <div class="action-3col">
+          <div class="action-col">
+            <div class="action-col-title goal">🎯 액션 목표</div>
+            <div class="action-col-body">홈쇼핑 완판 소스 기반 대세감·신뢰도 소구 지속. 신규 홈쇼핑 촬영 건 라이브 진행 예정</div>
+          </div>
+          <div class="action-col">
+            <div class="action-col-title result" style="margin-bottom:6px">📊 고효율 소재 인사이트</div>
+            <div class="action-col-body">
+              <div style="background:rgba(22,163,74,0.06);border:1px solid rgba(22,163,74,0.15);border-radius:8px;padding:10px 14px">
+                <div style="font-size:11px;font-weight:700;color:var(--done);margin-bottom:8px">🎬 3분완판_라방 · 260416_김희진_VI_3분완판_라방</div>
+                <div class="action-item"><div class="action-dot" style="background:var(--done)"></div>
+                  <div style="font-size:12px;color:var(--ink2)">실제 라이브 방송 화면과 쇼호스트 멘트, 네이버 쇼핑라이브 1위 등을 적극 노출 → <strong>검증되고 인기있는 제품</strong>이라는 인식 부여</div>
+                </div>
+                <div class="action-item"><div class="action-dot" style="background:var(--done)"></div>
+                  <div style="font-size:12px;color:var(--ink2)">실제 쇼호스트가 단순 통증이 아닌 <strong>구체적인 증상을 질문</strong>으로 던져 반응 유도</div>
+                </div>
+                <div class="action-item"><div class="action-dot" style="background:var(--done)"></div>
+                  <div style="font-size:12px;color:var(--ink2)"><strong>잔여 수량을 지속 노출</strong> → 시청자 이탈 방지 및 긴급성 시각적 압박</div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="action-col">
+            <div class="action-col-title develop">🔧 5월 1주차 계획</div>
+            <div class="action-col-body">
+              <strong>홈쇼핑 신규 촬영 건 라이브 진행</strong><br>
+              기존 고효율 요소(홈쇼핑 + 3분 완판 + 전문의)를 활용한 대세감 위주 신규 소재 제작 예정<br><br>
+              <strong>완판 소재 지속 활용</strong><br>
+              기존 라방 소재 계속 운용 병행
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 03 메타 PA -->
+      <div class="act-tab-panel" id="v2-pa">
+        <div class="act-camp-info">
+          <div class="act-camp-row"><span class="act-camp-label">진행 방향</span><span class="act-camp-val">4월 V1 PA 테스트 결과 효율 로직 반영 → V2 PA 확장 진입</span></div>
+          <div class="act-camp-row"><span class="act-camp-label">기반 자산</span><span class="act-camp-val">장애림 PA 소재 고효율 구조 (소구 로직 이행률 + 발화력) → V2 적용</span></div>
+        </div>
+        <div class="action-3col">
+          <div class="action-col">
+            <div class="action-col-title goal">🎯 액션 목표</div>
+            <div class="action-col-body">V1에서 검증된 PA 고효율 프레임워크를 V2에 이식. 4월 테스트 결과 기반으로 효율 소구 로직 확인 후 V2 PA 크리에이터 진입</div>
+          </div>
+          <div class="action-col">
+            <div class="action-col-title result" style="margin-bottom:6px">📊 V1 PA 참고 데이터</div>
+            <div class="action-col-body">
+              <div style="background:rgba(22,163,74,0.06);border:1px solid rgba(22,163,74,0.15);border-radius:8px;padding:10px 14px">
+                <div style="font-size:11px;font-weight:700;color:var(--done);margin-bottom:8px">🎬 PA장애림 V1 누적 성과 (2W~4W)</div>
+                <div class="action-item"><div class="action-dot" style="background:var(--done)"></div>
+                  <div style="font-size:12px;color:var(--ink2)">광고비 ~568만 / 매출 ~1,060만 · 누적 ROAS <strong>~1.87</strong></div>
+                </div>
+                <div class="action-item"><div class="action-dot" style="background:var(--done)"></div>
+                  <div style="font-size:12px;color:var(--ink2)">고효율 핵심 구조: <strong>소구 로직 이행률 + 강한 발화력</strong> 동시 만족</div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="action-col">
+            <div class="action-col-title develop">🔧 V2 PA 진입 전략</div>
+            <div class="action-col-body">
+              <div style="background:rgba(22,163,74,0.06);border:1px solid rgba(22,163,74,0.2);border-radius:8px;padding:9px 14px;margin-bottom:12px">
+                <div style="font-size:12px;font-weight:700;color:var(--done);margin-bottom:6px">📋 V2 PA 크리에이터 리스팅 방향</div>
+                <div class="action-item"><div class="action-dot" style="background:var(--done)"></div>
+                  <div style="font-size:12px;color:var(--ink2)">현재 데이터 부족 — V1 검증 구조 기반으로 재현 가능성 높은 크리에이터 집중 리스팅</div>
+                </div>
+                <div class="action-item"><div class="action-dot" style="background:var(--done)"></div>
+                  <div style="font-size:12px;color:var(--ink2)">V2 USP(수면제베개 프레임, 완판 대세감)를 자연스럽게 녹인 UGC 방향 기획</div>
+                </div>
+                <div class="action-item"><div class="action-dot" style="background:var(--done)"></div>
+                  <div style="font-size:12px;color:var(--ink2)">5월 스케줄: 크리에이터 리스팅 → 가이드라인 기획 → 소재 제작 순</div>
+                </div>
+              </div>
+              <div style="background:rgba(37,99,235,0.06);border:1px solid rgba(37,99,235,0.2);border-radius:8px;padding:9px 14px">
+                <div style="font-size:11px;font-weight:700;color:var(--v1);margin-bottom:5px">📌 타사 고효율 크리에이터</div>
+                <div style="font-size:12px;color:var(--ink2);line-height:1.65">
+                  <strong>에이든팍</strong> — 진입 소통 중
+                  <span style="margin-left:8px;font-size:10.5px;font-weight:700;padding:1px 8px;border-radius:4px;background:rgba(22,163,74,0.1);color:var(--done)">진행 확정 / 구체화 중</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- V2 다음 주 시도할 액션 -->
+      <div style="background:rgba(22,163,74,0.05);border:1px solid rgba(22,163,74,0.2);border-radius:10px;padding:16px 18px;margin-top:12px">
+        <div style="font-size:11.5px;font-weight:700;color:var(--done);margin-bottom:14px">🎯 V2 다음 주(5월 1주차) 시도할 액션</div>
+        <div style="border:1px solid var(--border);border-radius:10px;overflow:hidden">
+          <div style="background:var(--card2);padding:9px 16px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:7px">
+            <span style="font-size:14px">🗓️</span>
+            <span style="font-size:12.5px;font-weight:700;color:var(--ink)">5월 V2 핵심 운용 방향</span>
+          </div>
+          <div style="padding:14px 16px;display:flex;flex-direction:column;gap:14px">
+            <div>
+              <div style="display:flex;align-items:center;gap:8px;margin-bottom:7px">
+                <span style="background:rgba(22,163,74,0.12);color:var(--done);font-size:11px;font-weight:800;padding:2px 8px;border-radius:4px">①</span>
+                <span style="font-size:12px;font-weight:700;color:var(--ink)">홈쇼핑 신규 촬영 건 라이브</span>
+              </div>
+              <div style="font-size:12px;color:var(--ink2);line-height:1.65;padding-left:4px">대세감 위주 신규 소재 제작 완료 후 라이브 투입</div>
+            </div>
+            <div style="border-top:1px dashed var(--border2)"></div>
+            <div>
+              <div style="display:flex;align-items:center;gap:8px;margin-bottom:7px">
+                <span style="background:rgba(22,163,74,0.12);color:var(--done);font-size:11px;font-weight:800;padding:2px 8px;border-radius:4px">②</span>
+                <span style="font-size:12px;font-weight:700;color:var(--ink)">완판 소재 지속 활용</span>
+              </div>
+              <div style="font-size:12px;color:var(--ink2);line-height:1.65;padding-left:4px">기존 라방 소재 계속 운용 + 업그레이드 소재(수면제베개A) 스케일업 병행</div>
+            </div>
+            <div style="border-top:1px dashed var(--border2)"></div>
+            <div>
+              <div style="display:flex;align-items:center;gap:8px;margin-bottom:7px">
+                <span style="background:rgba(99,102,241,0.12);color:var(--think);font-size:11px;font-weight:800;padding:2px 8px;border-radius:4px">③</span>
+                <span style="font-size:12px;font-weight:700;color:var(--ink)">PA 진입</span>
+              </div>
+              <div style="font-size:12px;color:var(--ink2);line-height:1.65;padding-left:4px">V2 PA 소재 테스트 진입 — V1 PA 고효율 프레임워크 기반으로 V2 적용</div>
+            </div>
+            <div style="border-top:1px dashed var(--border2)"></div>
+            <div>
+              <div style="display:flex;align-items:center;gap:8px;margin-bottom:7px">
+                <span style="background:rgba(217,119,6,0.12);color:var(--warn);font-size:11px;font-weight:800;padding:2px 8px;border-radius:4px">④</span>
+                <span style="font-size:12px;font-weight:700;color:var(--ink)">청소년 랜딩페이지 적용 완료 시 소재 라이브</span>
+              </div>
+              <div style="font-size:12px;color:var(--ink2);line-height:1.65;padding-left:4px">청소년 상세페이지 개선 완료 이후 즉시 소재 투입</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ══ SECTION 03 · 기타사항 ══ -->
+<div class="sec" style="padding:0 48px;max-width:1200px;margin-left:auto;margin-right:auto;box-sizing:border-box">
+  <div class="sec-hdr">
+    <span class="sec-num">03</span>
+    <span class="sec-title">기타사항</span>
+  </div>
+  <div style="background:var(--card);border:1px solid var(--border);border-left:4px solid var(--v1);border-radius:10px;padding:18px 22px">
+    <div style="font-size:12px;font-weight:700;color:var(--ink);margin-bottom:10px">05월 콘텐츠 주차별 스케줄 참고</div>
+    <a href="https://docs.google.com/spreadsheets/d/1_U3gcXBnnEmtMzFXbvV4VNgno24f-gmTGVdLzrjQhmE/edit?gid=140180705#gid=140180705"
+       target="_blank"
+       style="display:inline-flex;align-items:center;gap:10px;padding:11px 18px;background:var(--card2);border:1px solid var(--border);border-radius:8px;text-decoration:none;width:fit-content;transition:border-color .15s;"
+       onmouseover="this.style.borderColor='var(--border2)'"
+       onmouseout="this.style.borderColor='var(--border)'">
+      <span style="font-size:15px">📋</span>
+      <div>
+        <div style="font-size:12px;font-weight:700;color:var(--ink)">[2026Y 2Q] 라이프_마케팅 1팀 보드 — 콘텐츠 스케줄</div>
+        <div style="font-size:11px;color:var(--ink3);margin-top:1px">docs.google.com/spreadsheets · 새 탭에서 열기</div>
+      </div>
+      <span style="font-size:12px;color:var(--ink3);margin-left:4px">↗</span>
+    </a>
+  </div>
+</div>
+
+</div><!-- end .wrap -->
+
+<div id="ctrl-panel">
+  <button id="edit-toggle" onclick="toggleEdit()">편집</button>
+  <button id="save-btn" onclick="saveReport()">저장</button>
+</div>
+<div id="save-toast">저장 완료</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+<script>
+(function() {
+  function initChart() {
+    var ctx = document.getElementById('chartMain');
+    if (!ctx || typeof Chart === 'undefined') return;
+    new Chart(ctx, {
+      type: 'bar',
+      data: {
+        labels: ['4월 1W','4월 2W','4월 3W','4월 4W ★'],
+        datasets: [
+          {
+            label: '총매출(만원)',
+            data: [7667, 9611, 11542, 10521],
+            backgroundColor: ['rgba(37,99,235,0.15)','rgba(37,99,235,0.15)','rgba(37,99,235,0.15)','rgba(220,38,38,0.5)'],
+            borderColor:      ['rgba(37,99,235,0.3)','rgba(37,99,235,0.3)','rgba(37,99,235,0.3)','rgba(220,38,38,0.9)'],
+            borderWidth: 1.5, borderRadius: 5, yAxisID: 'y', order: 2
+          },
+          {
+            label: '공헌이익(만원)',
+            data: [-150, 1386, 2815, 765],
+            backgroundColor: ['rgba(220,38,38,0.45)','rgba(22,163,74,0.45)','rgba(22,163,74,0.65)','rgba(217,119,6,0.55)'],
+            borderColor:      ['rgba(220,38,38,0.8)','rgba(22,163,74,0.8)','rgba(22,163,74,1)','rgba(217,119,6,0.9)'],
+            borderWidth: 1.5, borderRadius: 5, yAxisID: 'y', order: 1
+          },
+          {
+            label: 'ROAS',
+            data: [1.43, 1.77, 2.13, 1.62],
+            type: 'line',
+            borderColor: 'rgba(217,119,6,0.9)',
+            backgroundColor: 'rgba(217,119,6,0.08)',
+            pointBackgroundColor: ['rgba(217,119,6,0.4)','rgba(217,119,6,0.4)','rgba(217,119,6,1)','rgba(220,38,38,0.9)'],
+            pointRadius: [4,4,7,7], pointBorderWidth: 2,
+            borderWidth: 2, tension: 0.35, yAxisID: 'y2', order: 0
+          }
+        ]
+      },
+      options: {
+        responsive: true,
+        interaction: { mode: 'index', intersect: false },
+        plugins: {
+          legend: { position: 'top', labels: { font: { size: 11 }, color: '#6b5f48', boxWidth: 12 } },
+          tooltip: { callbacks: { label: function(c) {
+            var ciRates = [-2, 14, 24, 7];
+            if (c.dataset.label === 'ROAS') return ' ROAS: ' + c.raw;
+            if (c.dataset.label === '공헌이익(만원)') {
+              var rate = ciRates[c.dataIndex];
+              return ' 공헌이익: ' + (c.raw >= 0 ? '+' : '') + c.raw.toLocaleString() + '만 (' + rate + '%)';
+            }
+            return ' ' + c.dataset.label + ': ' + c.raw.toLocaleString() + '만';
+          }}}
+        },
+        scales: {
+          y: { position: 'left', grid: { color: 'rgba(0,0,0,0.05)' },
+               ticks: { font: { size: 10 }, color: '#888', callback: function(v) { return v.toLocaleString() + '만'; } } },
+          y2: { position: 'right', grid: { drawOnChartArea: false }, min: 0, max: 2.5,
+                ticks: { font: { size: 10 }, color: '#d97706', callback: function(v) { return v.toFixed(2); } } },
+          x: { ticks: { font: { size: 11 }, color: '#4a4a4a' }, grid: { display: false } }
+        }
+      }
+    });
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initChart);
+  } else { initChart(); }
+})();
+</script>
+<script>
+function switchActTab(product, tabId, btn) {
+  var bar = document.getElementById(product + '-tab-bar');
+  if (!bar) return;
+  bar.querySelectorAll('.act-tab-btn').forEach(function(b) { b.classList.remove('active'); });
+  btn.classList.add('active');
+  var prefix = product + '-';
+  document.querySelectorAll('.act-tab-panel').forEach(function(p) {
+    if (p.id && p.id.indexOf(prefix) === 0) p.classList.remove('active');
+  });
+  var target = document.getElementById(product + '-' + tabId);
+  if (target) target.classList.add('active');
+}
+
+var EDIT_SELS = [
+  '.hdr-title','.hdr-week','.hdr-meta',
+  '.sec-title',
+  '.action-item > div:last-child',
+  '.issue-title','.issue-desc',
+  '.think-q','.think-context',
+  'tbody td','thead th','.act-camp-val',
+  '.action-col-body',
+];
+var editOn = false;
+
+function getEditables() {
+  var els = [];
+  EDIT_SELS.forEach(function(s) {
+    document.querySelectorAll(s).forEach(function(el) { els.push(el); });
+  });
+  return els;
+}
+
+function toggleEdit() {
+  editOn = !editOn;
+  var btn = document.getElementById('edit-toggle');
+  var els = getEditables();
+  if (editOn) {
+    btn.textContent = '편집 중'; btn.classList.add('on');
+    els.forEach(function(el) { el.contentEditable = 'true'; });
+  } else {
+    btn.textContent = '편집'; btn.classList.remove('on');
+    els.forEach(function(el) { el.contentEditable = 'false'; el.blur(); });
+  }
+}
+
+function saveReport() {
+  var clone = document.documentElement.cloneNode(true);
+  clone.querySelectorAll('[contenteditable]').forEach(function(el) { el.removeAttribute('contenteditable'); });
+  var editBtn = clone.querySelector('#edit-toggle');
+  if (editBtn) { editBtn.textContent = '편집'; editBtn.classList.remove('on'); }
+  var html = '<!DOCTYPE html>\n' + clone.outerHTML;
+  var blob = new Blob([html], {type:'text/html;charset=utf-8'});
+  var url = URL.createObjectURL(blob);
+  var a = document.createElement('a');
+  a.href = url; a.download = '슬룸_목베개플러스_주간보고_4월4주차.html';
+  document.body.appendChild(a); a.click(); document.body.removeChild(a);
+  setTimeout(function() { URL.revokeObjectURL(url); }, 1000);
+  var toast = document.getElementById('save-toast');
+  toast.textContent = '저장 완료';
+  toast.style.display = 'block';
+  setTimeout(function() { toast.style.display = 'none'; }, 3000);
+}
+</script>
+
+</body>
+</html>
